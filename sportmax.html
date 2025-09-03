@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sportmax - Venda de Camisas de Seleções</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Custom styles for unique touches */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #10b981);
+            color: #f3f4f6;
+        }
+        .hero {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .product-card {
+            background: white;
+            color: #111827;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+        .cart-icon {
+            position: relative;
+        }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: white;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .cart-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-gray-900 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-white">Sportmax</h1>
+            <nav class="space-x-4">
+                <a href="#home" class="text-white hover:text-green-400">Home</a>
+                <a href="#produtos" class="text-white hover:text-green-400">Produtos</a>
+                <a href="#sobre" class="text-white hover:text-green-400">Sobre</a>
+                <a href="#contato" class="text-white hover:text-green-400">Contato</a>
+                <button onclick="openCart()" class="cart-icon text-white hover:text-green-400">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-20">
+        <div class="container mx-auto text-center hero max-w-4xl">
+            <h2 class="text-4xl font-bold mb-4">Bem-vindo à Sportmax!</h2>
+            <p class="text-xl mb-8">Compre camisas das seleções nacionais do Brasil e de outros países em alta qualidade. Seja um torcedor apaixonado com estilo!</p>
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8e01bc9d-a112-4155-924b-11e2dc7e133b.png" alt="Vibrant collection of national football team jerseys from Brazil in yellow and green, displayed on a minimalist background with football style and high detail, realistic fabric texture and professional soccer team logo" class="mx-auto rounded-lg shadow-lg w-full max-w-md mb-8" onerror="this.style.display='none';">
+            <a href="#produtos" class="bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-lg font-semibold">Ver Produtos</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nossas Camisas em Destaque</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Produto 1: Brasil Casa -->
+                <div class="product-card">
+                    <div class="h-64 overflow-hidden rounded-t-15">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ab645215-b58b-4708-b05f-57768a11ab3f.png" alt="Home jersey of the Brazil national football team in classic yellow with green accents and detailed Brazilian flag pattern, featuring textures of football jersey fabric and authentic soccer team design" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="bg-gray-300 h-full flex items-center justify-center text-gray-600" style="display:none;">Imagem Indisponível</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Camisa Brasil - Casa</h3>
+                        <p class="text-gray-600 mb-4">Camisa oficial da seleção brasileira, em amarelo vibrante com detalhes verdes. Perfeita para jogos e coleções.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">R$ 399,90</span>
+                            <button onclick="addToCart('Camisa Brasil Casa', 399.90)" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2: Brasil Visitante -->
+                <div class="product-card">
+                    <div class="h-64 overflow-hidden rounded-t-15">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/45496af2-a173-4c22-923b-86c25284195b.png" alt="Away jersey of the Brazil national football team in striking blue with subtle white details and patterned Brazilian flag motifs, showcasing realistic textile feel and professional sports apparel design" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="bg-gray-300 h-full flex items-center justify-center text-gray-600" style="display:none;">Imagem Indisponível</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Camisa Brasil - Visitante</h3>
+                        <p class="text-gray-600 mb-4">Versão azul da camisa da seleção, ideal para torcer fora de casa com estilo moderno e confortável.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">R$ 379,90</span>
+                            <button onclick="addToCart('Camisa Brasil Visitante', 379.90)" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3: Argentina Casa -->
+                <div class="product-card">
+                    <div class="h-64 overflow-hidden rounded-t-15">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dddc12ce-6b82-4ff8-86ec-16c462f1c14b.png" alt="Home jersey of the Argentina national football team in sky blue and white stripes with intricate Argentine flag elements, displaying fabric texture and high-quality athletic wear aesthetics" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="bg-gray-300 h-full flex items-center justify-center text-gray-600" style="display:none;">Imagem Indisponível</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Camisa Argentina - Casa</h3>
+                        <p class="text-gray-600 mb-4">Camisa listrada azul e branca da seleção argentina. Simboliza paixão pelo jogo em tecido premium.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">R$ 389,90</span>
+                            <button onclick="addToCart('Camisa Argentina Casa', 389.90)" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 4: Alemanha Casa -->
+                <div class="product-card">
+                    <div class="h-64 overflow-hidden rounded-t-15">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7bba43ec-40fc-49b1-af6e-2274283fa93c.png" alt="Home jersey of the Germany national football team in classic white with black accents and German eagle emblem, featuring detailed sports fabric simulation and competitive team uniform style" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="bg-gray-300 h-full flex items-center justify-center text-gray-600" style="display:none;">Imagem Indisponível</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Camisa Alemanha - Casa</h3>
+                        <p class="text-gray-600 mb-4">Camisa branca tradicional da seleção alemã, com toques pretos. Para torcedores exigentes.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">R$ 419,90</span>
+                            <button onclick="addToCart('Camisa Alemanha Casa', 419.90)" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 5: França Casa -->
+                <div class="product-card">
+                    <div class="h-64 overflow-hidden rounded-t-15">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7125b4fb-7942-4ae1-9821-06c2c5aed4e0.png" alt="Home jersey of the France national football team in navy blue with red and white tricolor details, illustrating authentic jersey material and elite sports team branding" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="bg-gray-300 h-full flex items-center justify-center text-gray-600" style="display:none;">Imagem Indisponível</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Camisa França - Casa</h3>
+                        <p class="text-gray-600 mb-4">Camisa azul marinho com detalhes tricolores da seleção francesa. Elegante e poderosa.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">R$ 399,90</span>
+                            <button onclick="addToCart('Camisa França Casa', 399.90)" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 6: Portugal Casa -->
+                <div class="product-card">
+                    <div class="h-64 overflow-hidden rounded-t-15">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/34b38be4-a355-4499-8a94-b57dbb213356.png" alt="Home jersey of the Portugal national football team in red with green accents and Portuguese coat of arms, showing realistic sports jersey texture and national pride design elements" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="bg-gray-300 h-full flex items-center justify-center text-gray-600" style="display:none;">Imagem Indisponível</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Camisa Portugal - Casa</h3>
+                        <p class="text-gray-600 mb-4">Camisa vermelha com detalhes verdes da seleção portuguesa. Para verdadeiros fãs.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-600">R$ 409,90</span>
+                            <button onclick="addToCart('Camisa Portugal Casa', 409.90)" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded">Adicionar ao Carrinho</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre" class="py-20">
+        <div class="container mx-auto text-center hero max-w-4xl">
+            <h2 class="text-3xl font-bold mb-6">Sobre a Sportmax</h2>
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4b67746a-909a-4d8e-b04b-4321f34fb51c.png" alt="Team photo of Sportmax staff in a modern office with football jerseys and gear, featuring diverse group smiling and professional atmosphere with sports equipment in background" class="mx-auto rounded-lg shadow-lg mb-8" onerror="this.style.display='none';">
+            <p class="text-lg leading-relaxed">Na Sportmax, somos apaixonados por futebol e oferecemos camisas oficiais das melhores seleções mundiais. Desde o Brasil até outros países, garantimos qualidade superior, conforto e autenticidade em cada peça. Junte-se à nossa comunidade de torcedores globais!</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-gray-900">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Entre em Contato</h2>
+            <div class="flex justify-center space-x-8 mb-8">
+                <div class="flex items-center">
+                    <i class="fas fa-envelope text-green-400 text-2xl mr-2"></i>
+                    <span>contato@sportmax.com</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-phone text-green-400 text-2xl mr-2"></i>
+                    <span>+55 11 9999-8888</span>
+                </div>
+            </div>
+            <form class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg">
+                <input type="text" placeholder="Seu Nome" class="w-full p-3 mb-4 border rounded" required>
+                <input type="email" placeholder="Seu Email" class="w-full p-3 mb-4 border rounded" required>
+                <textarea placeholder="Sua Mensagem" class="w-full p-3 mb-4 border rounded" rows="4" required></textarea>
+                <button type="submit" class="bg-green-600 hover:bg-green-500 text-white px-6 py-3 rounded-lg font-semibold w-full">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-8">
+        <p>© 2023 Sportmax. Todos os direitos reservados. Desenvolvido com paixão por futebol.</p>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="bg-white p-8 rounded-lg max-w-lg w-full">
+            <h3 class="text-2xl font-bold mb-4">Carrinho de Compras</h3>
+            <div id="cart-items" class="max-h-60 overflow-y-auto mb-4">
+                <!-- Items will be added here -->
+            </div>
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-xl font-semibold">Total: R$ <span id="cart-total">0.00</span></span>
+            </div>
+            <button onclick="clearCart()" class="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded mr-2">Limpar Carrinho</button>
+            <button onclick="closeCart()" class="bg-gray-600 hover:bg-gray-500 text-white px-4 py-2 rounded">Fechar</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem('sportmax-cart')) || [];
+        updateCartDisplay();
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            localStorage.setItem('sportmax-cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            document.getElementById('cart-count').textContent = cart.length;
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').textContent = total.toFixed(2);
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cart-modal');
+            const itemsContainer = document.getElementById('cart-items');
+            itemsContainer.innerHTML = '';
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p>Carrinho vazio.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'cart-item';
+                    itemDiv.innerHTML = `
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6237d72c-2183-4f7f-b954-b0e2e48c8ef9.png" alt="Image of ${item.name} football jersey" onerror="this.style.display='none';">
+                        <span>${item.name} - R$ ${item.price.toFixed(2)}</span>
+                        <button onclick="removeFromCart(${index})" class="ml-auto text-red-600 hover:text-red-400"><i class="fas fa-trash"></i></button>
+                    `;
+                    itemsContainer.appendChild(itemDiv);
+                });
+            }
+            modal.classList.add('show');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.remove('show');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('sportmax-cart', JSON.stringify(cart));
+            updateCartDisplay();
+            openCart(); // Refresh the cart display
+        }
+
+        function clearCart() {
+            cart = [];
+            localStorage.removeItem('sportmax-cart');
+            updateCartDisplay();
+            openCart();
+        }
+    </script>
+</body>
+</html>
+</content>
+</create_file></content>
+</create_file>
